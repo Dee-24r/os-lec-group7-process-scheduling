@@ -7,7 +7,9 @@ SimulationResult fcfs(Process processes[], int count) {
     for (int i = 0; i < count; i++) {
         if (processes[i].arrivalTime > currentTime) {
             currentTime = processes[i].arrivalTime;
-        } else if (i > 0) {
+        }
+        
+        if (i > 0) {
             currentTime += SWITCH_TIME;
             totalSwitchingTime += SWITCH_TIME;
         }
