@@ -109,40 +109,43 @@ void copyProcesses(const Process originalProcesses[], Process processes[], int c
 }
 
 
-// Print one scheduling run to the destination supplied by the caller.
-// Pass cout for terminal output or an open ofstream for file output.
 void displayResults(ostream& output, const string& heading, const Process processes[], int count, const SimulationResult& result) {
-    double totalWaitingTime = 0;
+    double totalTurnaroundTime = 0;
     double totalExecutionTime = 0;
 
     for (int i = 0; i < count; i++) {
-        // Turnaround spans arrival to completion. Subtract CPU service
-        // time to get the time the process spent waiting.
-        int turnaroundTime = processes[i].completionTime - processes[i].arrivalTime;
-        totalWaitingTime += turnaroundTime - processes[i].cpuTime;
+        totalTurnaroundTime += processes[i].completionTime
+                             - processes[i].arrivalTime;
         totalExecutionTime += processes[i].cpuTime;
     }
 
-    // Leave the average at zero when there are no processes.
+    double averageTurnaroundTime = 0;
     double averageWaitingTime = 0;
+
     if (count > 0) {
-        averageWaitingTime = totalWaitingTime / count;
+        averageTurnaroundTime = totalTurnaroundTime / count;
+        averageWaitingTime = (totalTurnaroundTime - totalExecutionTime) / count;
     }
 
-    // CPU efficiency is the percentage of execution and switching time
-    // spent running processes. Idle time is excluded from this calculation.
+    // Each context switch costs SWITCH_TIME time units.
+    int numberOfSwitches = result.totalSwitchingTime / SWITCH_TIME;
+
     double cpuEfficiency = 0;
-    double totalCpuTime = totalExecutionTime + result.totalSwitchingTime;
-    if (totalCpuTime > 0) {
-        cpuEfficiency = 100.0 * totalExecutionTime / totalCpuTime;
+    double executionAndSwitchingTime =
+        totalExecutionTime + result.totalSwitchingTime;
+
+    if (executionAndSwitchingTime > 0) {
+        cpuEfficiency = 100.0 * totalExecutionTime / executionAndSwitchingTime;
     }
 
-    // Print the totals for this run, followed by each process's results.
     output << heading << ":\n";
     output << "Total Time: " << result.totalTime << " time units\n";
     output << fixed << setprecision(2);
     output << "Average Waiting Time: " << averageWaitingTime << " time units\n";
+    output << "Average Turnaround Time: " << averageTurnaroundTime << " time units\n";
     output << "CPU Efficiency: " << cpuEfficiency << "%\n";
+    output << "Number of Switches: " << numberOfSwitches << '\n';
+    output << "Total Switching Time: " << result.totalSwitchingTime << " time units\n";
 
     for (int i = 0; i < count; i++) {
         int turnaroundTime = processes[i].completionTime - processes[i].arrivalTime;
