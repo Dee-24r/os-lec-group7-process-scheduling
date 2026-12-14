@@ -1,19 +1,19 @@
 # CPU Scheduling Simulator
 
-CSC 332 · Group 7
+CSC 332 - Group 7
 
 A C++ program that runs four CPU scheduling algorithms on the same workload:
 
 - First-Come, First-Served (FCFS)
 - Shortest Job First (SJF), non-preemptive
-- (Shortest Remaining Time Next (SRTN), preemptive)
+- Shortest Remaining Time Next (SRTN), preemptive (**please ignore**)
 - Round Robin (RR), with time quanta of 10, 50, and 100
 
 ## Team
 
 | Member | Role | Algorithms |
 |---|---|---|
-| Oluwafunmilayo Oshebeyo | Manager | FCFS, SRTN |
+| Oluwafunmilayo Oshebeyo | Manager | FCFS |
 | Jackson Shi | Data Analyst | SJF |
 | Mohammad Faaiq | Requirements and QA Analyst | Round Robin |
 
@@ -26,9 +26,12 @@ The program prints results to the terminal and writes them to `results.txt`. Eac
 
 ## Build and run
 
+Clone the repo with git clone https://github.com/Dee-24r/os-lec-group7-process-scheduling.git
+
 From the repository folder, run these commands in PowerShell:
 
 ```powershell
+cd Code_Input_Output
 g++ -std=c++17 -Wall -Wextra main.cpp fcfs.cpp sjf.cpp srtn.cpp round_robin.cpp -o scheduler.exe
 .\scheduler.exe
 ```
