@@ -31,10 +31,10 @@ SimulationResult sjf(Process processes[], int count) {
             continue;
         }
 
-        if (completedCount > 0) {
-            currentTime += SWITCH_TIME;
-            totalSwitchingTime += SWITCH_TIME;
-        }
+        // Charge half a switch for the first process and a full switch thereafter.
+        const int switchTime = completedCount > 0 ? SWITCH_TIME : SWITCH_TIME / 2;
+        currentTime += switchTime;
+        totalSwitchingTime += switchTime;
 
         currentTime += processes[shortestIndex].cpuTime;
         processes[shortestIndex].remainingTime = 0;
@@ -43,5 +43,10 @@ SimulationResult sjf(Process processes[], int count) {
         completedCount++;
     }
 
+    // Charge half a switch after the last process finishes.
+    if (count > 0) {
+        currentTime += SWITCH_TIME / 2;
+        totalSwitchingTime += SWITCH_TIME / 2;
+    }
     return {currentTime, totalSwitchingTime};
 }
