@@ -31,7 +31,7 @@ Clone the repo with git clone https://github.com/Dee-24r/os-lec-group7-process-s
 From the repository folder, run these commands in PowerShell:
 
 ```powershell
-cd Code_Input_Output
-g++ -std=c++17 -Wall -Wextra main.cpp fcfs.cpp sjf.cpp srtn.cpp round_robin.cpp -o scheduler.exe
+cd code-input-output
+g++ -std=c++17 -Wall -Wextra main.cpp fcfs.cpp sjf.cpp round_robin.cpp -o scheduler.exe
 .\scheduler.exe
 ```
