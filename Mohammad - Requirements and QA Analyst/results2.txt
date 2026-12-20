@@ -1,138 +1,114 @@
 First Come First Served (FCFS):
-Total Time: 134 time units
-Average Waiting Time: 85.80 time units
-Average Turnaround Time: 111.00 time units
-CPU Efficiency: 94.03%
-Number of Switches: 4
-Total Switching Time: 8 time units
-Process 1:
-  Service time = 105
-  Turnaround time = 105
-Process 2:
-  Service time = 4
-  Turnaround time = 108
-Process 3:
-  Service time = 9
-  Turnaround time = 112
-Process 4:
-  Service time = 2
-  Turnaround time = 116
-Process 5:
-  Service time = 6
-  Turnaround time = 114
-
-Shortest Job First (SJF) (non-preemptive):
-Total Time: 134 time units
-Average Waiting Time: 83.40 time units
-Average Turnaround Time: 108.60 time units
-CPU Efficiency: 94.03%
-Number of Switches: 4
-Total Switching Time: 8 time units
-Process 1:
-  Service time = 105
-  Turnaround time = 105
-Process 2:
-  Service time = 4
-  Turnaround time = 112
-Process 3:
-  Service time = 9
-  Turnaround time = 124
-Process 4:
-  Service time = 2
-  Turnaround time = 99
-Process 5:
-  Service time = 6
-  Turnaround time = 103
-
-Shortest Remaining Time Next (SRTN) (preemptive):
 Total Time: 136 time units
-Average Waiting Time: 9.00 time units
-Average Turnaround Time: 34.20 time units
+Average Waiting Time: 86.80 time units
+Average Turnaround Time: 112.00 time units
 CPU Efficiency: 92.65%
 Number of Switches: 5
 Total Switching Time: 10 time units
 Process 1:
   Service time = 105
-  Turnaround time = 136
+  Turnaround time = 106
 Process 2:
   Service time = 4
-  Turnaround time = 6
+  Turnaround time = 109
 Process 3:
   Service time = 9
-  Turnaround time = 14
+  Turnaround time = 113
 Process 4:
   Service time = 2
-  Turnaround time = 3
+  Turnaround time = 117
 Process 5:
   Service time = 6
-  Turnaround time = 12
+  Turnaround time = 115
+
+Shortest Job First (SJF) (non-preemptive):
+Total Time: 136 time units
+Average Waiting Time: 84.40 time units
+Average Turnaround Time: 109.60 time units
+CPU Efficiency: 92.65%
+Number of Switches: 5
+Total Switching Time: 10 time units
+Process 1:
+  Service time = 105
+  Turnaround time = 106
+Process 2:
+  Service time = 4
+  Turnaround time = 113
+Process 3:
+  Service time = 9
+  Turnaround time = 125
+Process 4:
+  Service time = 2
+  Turnaround time = 100
+Process 5:
+  Service time = 6
+  Turnaround time = 104
 
 Round Robin (RR) — Quantum = 10:
+Total Time: 140 time units
+Average Waiting Time: 19.80 time units
+Average Turnaround Time: 45.00 time units
+CPU Efficiency: 90.00%
+Number of Switches: 7
+Total Switching Time: 14 time units
+Process 1:
+  Service time = 105
+  Turnaround time = 139
+Process 2:
+  Service time = 4
+  Turnaround time = 14
+Process 3:
+  Service time = 9
+  Turnaround time = 18
+Process 4:
+  Service time = 2
+  Turnaround time = 22
+Process 5:
+  Service time = 6
+  Turnaround time = 32
+
+Round Robin (RR) — Quantum = 50:
 Total Time: 138 time units
-Average Waiting Time: 18.80 time units
-Average Turnaround Time: 44.00 time units
+Average Waiting Time: 49.00 time units
+Average Turnaround Time: 74.20 time units
 CPU Efficiency: 91.30%
 Number of Switches: 6
 Total Switching Time: 12 time units
 Process 1:
   Service time = 105
-  Turnaround time = 138
+  Turnaround time = 137
 Process 2:
   Service time = 4
-  Turnaround time = 13
+  Turnaround time = 54
 Process 3:
   Service time = 9
-  Turnaround time = 17
+  Turnaround time = 58
 Process 4:
   Service time = 2
-  Turnaround time = 21
+  Turnaround time = 62
 Process 5:
   Service time = 6
-  Turnaround time = 31
-
-Round Robin (RR) — Quantum = 50:
-Total Time: 136 time units
-Average Waiting Time: 48.00 time units
-Average Turnaround Time: 73.20 time units
-CPU Efficiency: 92.65%
-Number of Switches: 5
-Total Switching Time: 10 time units
-Process 1:
-  Service time = 105
-  Turnaround time = 136
-Process 2:
-  Service time = 4
-  Turnaround time = 53
-Process 3:
-  Service time = 9
-  Turnaround time = 57
-Process 4:
-  Service time = 2
-  Turnaround time = 61
-Process 5:
-  Service time = 6
-  Turnaround time = 59
+  Turnaround time = 60
 
 Round Robin (RR) — Quantum = 100:
-Total Time: 136 time units
-Average Waiting Time: 88.00 time units
-Average Turnaround Time: 113.20 time units
-CPU Efficiency: 92.65%
-Number of Switches: 5
-Total Switching Time: 10 time units
+Total Time: 138 time units
+Average Waiting Time: 89.00 time units
+Average Turnaround Time: 114.20 time units
+CPU Efficiency: 91.30%
+Number of Switches: 6
+Total Switching Time: 12 time units
 Process 1:
   Service time = 105
-  Turnaround time = 136
+  Turnaround time = 137
 Process 2:
   Service time = 4
-  Turnaround time = 103
+  Turnaround time = 104
 Process 3:
   Service time = 9
-  Turnaround time = 107
+  Turnaround time = 108
 Process 4:
   Service time = 2
-  Turnaround time = 111
+  Turnaround time = 112
 Process 5:
   Service time = 6
-  Turnaround time = 109
-
+  Turnaround time = 110
