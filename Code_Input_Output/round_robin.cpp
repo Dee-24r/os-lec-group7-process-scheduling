@@ -20,11 +20,14 @@ SimulationResult roundRobin(Process processes[], int count, int quantum) {
         processes[i].remainingTime = processes[i].cpuTime;
         processes[i].completionTime = 0;
     }
+    
     // Add every process that has arrived by the current time to the ready queue.
     auto admit = [&]() {
         while (next < count && processes[next].arrivalTime <= currentTime)
             ready.push(next++);
     };
+
+    bool firstDispatch = true;
     // Continue until every process has completed.
     while (completed < count) {
         admit();
@@ -37,8 +40,13 @@ SimulationResult roundRobin(Process processes[], int count, int quantum) {
         // Select the oldest ready process.
         int running = ready.front();
         ready.pop();
-        // Charge switching overhead only when changing directly to a different process.
-        if (previous != -1 && previous != running) {
+        // Charge half a switch at the first dispatch.
+        if (firstDispatch) {
+            currentTime += SWITCH_TIME / 2;
+            totalSwitchingTime += SWITCH_TIME / 2;
+            firstDispatch = false;
+            admit();
+        } else if (previous != -1 && previous != running) {
             currentTime += SWITCH_TIME;
             totalSwitchingTime += SWITCH_TIME;
             admit();
@@ -67,6 +75,10 @@ SimulationResult roundRobin(Process processes[], int count, int quantum) {
         previous = running;
     }
     // Return elapsed time and switching time to the shared reporting function.
+    // Charge half a switch after the last process finishes.
+    if (count > 0) {
+        currentTime += SWITCH_TIME / 2;
+        totalSwitchingTime += SWITCH_TIME / 2;
+    }
     return {currentTime, totalSwitchingTime};
 }
-

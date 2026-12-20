@@ -11,11 +11,10 @@ SimulationResult fcfs(Process processes[], int count) {
             currentTime = processes[i].arrivalTime;
         }
 
-        // Charge a context switch before every job after the first.
-        if (i > 0) {
-            currentTime += SWITCH_TIME;
-            totalSwitchingTime += SWITCH_TIME;
-        }
+        // Charge half a switch for the first process and a full switch thereafter.
+        const int switchTime = i > 0 ? SWITCH_TIME : SWITCH_TIME / 2;
+        currentTime += switchTime;
+        totalSwitchingTime += switchTime;
 
         // Run the full CPU burst without interruption.
         currentTime += processes[i].cpuTime;
@@ -25,5 +24,10 @@ SimulationResult fcfs(Process processes[], int count) {
         processes[i].remainingTime = 0;
     }
 
+    // Charge half a switch after the last process finishes.
+    if (count > 0) {
+        currentTime += SWITCH_TIME / 2;
+        totalSwitchingTime += SWITCH_TIME / 2;
+    }
     return {currentTime, totalSwitchingTime};
 }
